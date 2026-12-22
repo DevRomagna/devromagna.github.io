@@ -2,7 +2,7 @@
 
 Prototipo del nuovo sito di [DevRomagna](https://www.meetup.com/devromagna/), la developer community della Romagna. Sito statico in [Hugo](https://gohugo.io/), pubblicato su GitHub Pages a ogni push su `main` e ricompilato ogni notte.
 
-Online: https://monte97.github.io/devromagna-sito/
+Online: https://devromagna.org/
 
 ## Aggiungere un evento
 
@@ -111,18 +111,30 @@ Un gruppo compare in home solo quando ha almeno una voce.
 ## In locale
 
 ```bash
-hugo server            # http://localhost:1313/devromagna-sito/
+hugo server            # http://localhost:1313/
 bash tests/site.sh     # build di prova e controlli sull'HTML
 python3 -m unittest    # test degli script Python
 ```
 
 Serve Hugo extended alla versione scritta in `.hugo-version`.
 
-## Passare a devromagna.org
+## Pubblicazione
 
-1. In `hugo.toml` metti `baseURL = "https://devromagna.org/"`.
-2. Crea `static/CNAME` con dentro `devromagna.org`.
-3. Configura il dominio nelle impostazioni Pages del repo.
+Ogni push su `main` compila, prova e pubblica su https://devromagna.org/ con GitHub Actions; lo stesso succede ogni notte. Dominio e HTTPS stanno nelle impostazioni Pages del repo, quindi non serve un file `CNAME`.
+
+## Tornare al sito precedente
+
+Il sito in uso fino al 22/12/2026 è intatto nel branch `master` (tag `sito-precedente-2026-12-22`): non cancellarlo e non farci il merge di `main`. Per rimetterlo online, da admin:
+
+```bash
+gh workflow disable deploy.yml -R DevRomagna/devromagna.github.io
+gh api -X PUT repos/DevRomagna/devromagna.github.io/pages -f build_type=legacy -f 'source[branch]=master' -f 'source[path]=/'
+gh api -X POST repos/DevRomagna/devromagna.github.io/pages/builds
+```
+
+Oppure dal sito di GitHub: Settings, Pages, Source "Deploy from a branch", branch `master`, cartella `/`. Il workflow va disattivato, altrimenti continua a girare ogni notte.
+
+Per tornare al sito nuovo: `build_type=workflow` nello stesso comando, poi `gh workflow enable deploy.yml` e `gh workflow run deploy.yml --ref main`.
 
 ## Da verificare
 

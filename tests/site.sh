@@ -200,7 +200,7 @@ check_task5() {
   page="$OUT/onepage/index.html"
   assert_file "$page"
   grep -Eq 'http-equiv=[^ >]*refresh' "$page" || fail "meta refresh mancante in $page"
-  assert_contains "$page" "url=https://monte97.github.io/devromagna-sito/"
+  assert_contains "$page" "url=https://devromagna.org/"
   assert_contains "$page" "Vai alla home"
   assert_contains "$page" "noindex"
 
