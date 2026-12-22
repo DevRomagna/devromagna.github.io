@@ -1,11 +1,12 @@
 ---
 title: ".NET Conf 2026 Romagna"
 date: 2026-12-16T18:45:00+01:00
-abstract: "Per la prima volta la .NET Conf arriva in Romagna! 🚀 Un appuntamento dedicato all'ecosistema Microsoft .NET per scoprire le ultime novità della piattaforma, approfondire tecnologie e strumenti e confrontarsi con altri sviluppatori. Durante la serata parleremo di .NET 11, C# 15 e delle tecnologie che ruotano attorno all'ecosistema Microsoft. Per l'occasione abbiamo scelto un formato più dinamico: tre sessioni da 30 minuti, con spazio per domande e confronto con gli speaker."
+abstract: "La prima .NET Conf in Romagna: tre talk da mezz'ora su .NET 11, sul codice LINQ da misurare prima di riscriverlo e sulle resilience pipeline."
 meetup_url: "https://www.meetup.com/devromagna/events/317381784/"
 speakers:
   - "Nicola Iarocci"
   - "Francesco Montelli"
+  - "Alessandro Mengoli"
 city: "Faenza"
 host: "Fondazione Banca Del Monte E Cassa Di Risparmio Faenza"
 address: "Via san Giovanni Bosco, 1"
@@ -13,26 +14,24 @@ map_url: "https://www.google.com/maps/search/?api=1&query=44.283570,11.883275"
 end: 2026-12-16T21:00:00+01:00
 ---
 
-Per la prima volta la .NET Conf arriva in Romagna! 🚀
-Un appuntamento dedicato all'ecosistema Microsoft .NET per scoprire le ultime novità della piattaforma, approfondire tecnologie e strumenti e confrontarsi con altri sviluppatori.
-Durante la serata parleremo di .NET 11, C# 15 e delle tecnologie che ruotano attorno all'ecosistema Microsoft.
-Per l'occasione abbiamo scelto un formato più dinamico: tre sessioni da 30 minuti, con spazio per domande e confronto con gli speaker.
+Per la prima volta la .NET Conf è arrivata in Romagna, con una serata dedicata all'ecosistema .NET: tre sessioni da 30 minuti, con spazio per domande e confronto con gli speaker.
 
-Agenda (in via di definizione):
+### .NET 11: non chiamatelo un semplice upgrade
 
-* **18:45 – 19:00** \| Benvenuto e introduzione
-* **19:00 – 19:30** \| **.NET 11: non chiamatelo un semplice upgrade** \- Nicola Iarocci
-* **19:40 – 20:10** \| Sessione in via di definizione
-* **20:20 – 20:50** \| Sessione in via di definizione
+**Nicola Iarocci**, ore 19:00
 
-Un'occasione per ritrovarsi, condividere esperienze e confrontarsi sulle novità del mondo .NET.
+### Il mio LINQ del 2015 è lento? Misuriamolo prima di riscriverlo
 
-In programma anche il talk di Francesco Montelli, con orario da definire.
+**Francesco Montelli**, ore 19:40
 
-### Ho aggiornato a .NET 11. Il mio LINQ del 2015 se n'è accorto?
+Si parte da una lamentela, «è lento», e da un servizio che assegna le consegne ai mezzi di una flotta con query LINQ scritte come nel 2015. Prima si misura da fuori con k6 e si fissa un obiettivo, poi si prova un'ipotesi alla volta: aggiornare da .NET 8 a .NET 11, riscrivere solo dove conviene, misurare di nuovo.
 
-In tante applicazioni .NET ci sono query LINQ scritte anni fa, quando si faceva GroupBy e poi Count, i dizionari si costruivano a mano e ogni passaggio creava una lista nuova. Aggiornando a .NET 11 vanno più veloci da sole, o conviene metterci le mani?
+Il codice è su GitHub: [linq-lento-demo](https://github.com/monte97/linq-lento-demo/tree/net8-net11).
 
-Per scoprirlo prendiamo un programma che assegna le consegne ai mezzi di una flotta, scritto apposta alla vecchia maniera, e lo misuriamo con BenchmarkDotNet su tutte le versioni, da .NET Framework 4.8 a .NET 11. Poi lo riscriviamo con quello che offrono oggi .NET 11 e C# 15, come FullJoin, CountBy e le nuove collection expression, e lo misuriamo di nuovo. Infine lo mettiamo dietro un'API con EF Core 11 e PostgreSQL e lo carichiamo di richieste, per vedere quanto del guadagno resta quando c'è di mezzo il database.
+### Dai retry alle resilience pipeline
 
-Torniamo a casa sapendo cosa cercare nel nostro codice, e quando vale la pena aggiornare, riscrivere o lasciare tutto com'è.
+**Alessandro Mengoli**, ore 20:20
+
+In un sistema distribuito i timeout, gli errori temporanei, i fallimenti transitori e le dipendenze non disponibili sono eventi normali. La differenza la fa il modo in cui scegliamo di reagire: quando ritentare, quando interrompere una chiamata e quando smettere temporaneamente di contattare un servizio.
+
+La sessione mostra come usare `Microsoft.Extensions.Resilience` per costruire resilience pipeline in .NET, combinando retry, timeout e circuit breaker, e quali errori evitare: retry eccessivi, timeout incoerenti e strategie applicate a operazioni che non dovrebbero essere ripetute.
