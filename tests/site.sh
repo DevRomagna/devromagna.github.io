@@ -255,20 +255,24 @@ check_task6() {
 }
 
 check_speaker_ospiti() {
-  local page index sp_nicola sp_prossimi
-  # Pagina speaker: ordinata per ultimo talk (Matteo Vitali, 12/11/2026, prima di Ugo Lattanzi)
+  local page index sp_passato sp_futuro n_talk n_serate
+  # Conteggi presi dai file degli eventi: un evento nuovo non deve rompere il test
+  n_talk="$(grep -l '^  - "Nicola Iarocci"$' "$ROOT"/content/eventi/*/index.md | wc -l | tr -d ' ')"
+  n_serate="$(grep -l '^host: "Studio Mado"$' "$ROOT"/content/eventi/*/index.md | wc -l | tr -d ' ')"
+  [ "$n_talk" -ge 7 ] && [ "$n_serate" -ge 7 ] || fail "conteggio di talk e serate dai file degli eventi"
+  # Pagina speaker: ordinata per ultimo talk (fixture: Zoe Futura, 2099, prima di Marco Verdi, 2020)
   page="$OUT/speaker/index.html"
   assert_file "$page"
   assert_contains "$page" "Nicola Iarocci"
   assert_contains "$page" "Matteo Galacci"
   assert_not_contains "$page" '"Mi"'
-  sp_nicola="$(tr -d '\n' < "$page" | grep -o 'Ugo Lattanzi.*' | wc -c)"
-  sp_prossimi="$(tr -d '\n' < "$page" | grep -o 'Matteo Vitali.*' | wc -c)"
-  [ "$sp_prossimi" -gt "$sp_nicola" ] || fail "speaker non ordinati per ultimo talk"
+  sp_passato="$(tr -d '\n' < "$page" | grep -o 'Marco Verdi.*' | wc -c)"
+  sp_futuro="$(tr -d '\n' < "$page" | grep -o 'Zoe Futura.*' | wc -c)"
+  [ "$sp_futuro" -gt "$sp_passato" ] || fail "speaker non ordinati per ultimo talk"
   # Pagina del singolo speaker, con i suoi talk
   page="$OUT/speaker/nicola-iarocci/index.html"
   assert_file "$page"
-  assert_contains "$page" "7 talk"
+  assert_contains "$page" "[^0-9]$n_talk talk"
   assert_contains "$page" "net-7-spotlight"
   # nessun bottone LinkedIn nell'intestazione (il footer ha quello di DevRomagna)
   tr -d '\n' < "$page" | grep -o '<header class="hero.*</header>\|<header class=hero.*</header>' | grep -q 'LinkedIn' && fail "bottone LinkedIn senza link nei dati"
@@ -287,12 +291,12 @@ check_speaker_ospiti() {
   assert_contains "$page" "Iprel Progetti Srl"
   assert_not_contains "$page" "Online event"
   assert_not_contains "$page" "Viale Principe"
-  local pos_lugo pos_mado
-  pos_lugo="$(tr -d '\n' < "$page" | grep -o 'Incubatore U-Start.*' | wc -c)"
-  pos_mado="$(tr -d '\n' < "$page" | grep -o 'Studio Mado.*' | wc -c)"
-  [ "$pos_lugo" -gt "$pos_mado" ] || fail "ospiti non ordinati per ultima serata"
+  local pos_futuro pos_passato
+  pos_futuro="$(tr -d '\n' < "$page" | grep -o 'Sala del Futuro.*' | wc -c)"
+  pos_passato="$(tr -d '\n' < "$page" | grep -o 'Casa della Tecnologia.*' | wc -c)"
+  [ "$pos_futuro" -gt "$pos_passato" ] || fail "ospiti non ordinati per ultima serata"
   assert_contains "$page" "poster"
-  assert_contains "$page" "7 serate dal 2017"
+  assert_contains "$page" "[^0-9]$n_serate serate dal 2017"
   # Logo dai dati dove c'è, niente logo dove manca
   tr -d '\n' < "$OUT/ospiti/index.html" | grep -o 'poster-logo.\{0,200\}' | grep -q 'ospiti/abilio' || fail "logo di Abilio assente nella scheda"
   assert_contains "$OUT/ospiti/abilio-s.p.a./index.html" "term-logo"
@@ -302,10 +306,10 @@ check_speaker_ospiti() {
   tr -d '\n' < "$OUT/ospiti/index.html" | grep -o 'poster-evento[^>]*' | grep -q 'eventi/' || fail "il talk nella scheda ospite non porta all'evento"
   page="$OUT/ospiti/studio-mado/index.html"
   assert_file "$page"
-  assert_contains "$page" "7 serate"
+  assert_contains "$page" "[^0-9]$n_serate serate"
   assert_contains "$page" "jest-painless-javascript-testing"
   # Schede poster: conteggio e anno del primo talk; foto dello speaker se c'è nei dati
-  assert_contains "$OUT/speaker/index.html" "7 talk dal 2017"
+  assert_contains "$OUT/speaker/index.html" "[^0-9]$n_talk talk dal 2017"
   assert_contains "$OUT/speaker/index.html" "in arrivo"
   tr -d '\n' < "$OUT/speaker/index.html" | grep -o 'poster-foto[^>]*' | grep -q 'speaker/fixture-giulia' || fail "foto dello speaker assente nella scheda"
   assert_contains "$OUT/speaker/giulia-bianchi/index.html" "term-foto"

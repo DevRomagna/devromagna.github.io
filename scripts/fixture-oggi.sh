@@ -9,10 +9,11 @@ DIR="$TMP/content/eventi/$OGGI-oggi"
 rm -rf "$TMP"
 mkdir -p "$DIR"
 
+# Alle 00:00 perché resti il primo evento in arrivo anche nei giorni in cui c'è una serata vera
 cat > "$DIR/index.md" <<EOF
 ---
 title: "Incontro di oggi"
-date: ${OGGI}T20:00:00
+date: ${OGGI}T00:00:00
 city: "Ravenna"
 abstract: "L'incontro di questa sera."
 tags: ["community"]
