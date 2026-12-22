@@ -396,8 +396,22 @@ check_locandine() {
   return 0
 }
 
+check_noindex() {
+  local out
+  # In produzione le pagine si indicizzano, sullo staging no
+  assert_not_contains "$OUT/index.html" "noindex"
+  assert_not_contains "$OUT/eventi/index.html" "noindex"
+  out="$(mktemp -d)"
+  ( cd "$ROOT" && hugo --gc --minify --environment test --baseURL "https://monte97.github.io/devromagna-sito/" -d "$out" ) \
+    || fail "build del sito (staging) fallita"
+  assert_contains "$out/index.html" "noindex"
+  assert_contains "$out/eventi/index.html" "noindex"
+  rm -rf "$out"
+}
+
 bash "$ROOT/scripts/fixture-oggi.sh"
 build_site
+check_noindex
 check_global
 check_task2
 check_task3

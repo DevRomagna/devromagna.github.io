@@ -122,6 +122,8 @@ Serve Hugo extended alla versione scritta in `.hugo-version`.
 
 Ogni push su `main` compila, prova e pubblica su https://devromagna.org/ con GitHub Actions; lo stesso succede ogni notte. Dominio e HTTPS stanno nelle impostazioni Pages del repo, quindi non serve un file `CNAME`.
 
+Lo staging è https://monte97.github.io/devromagna-sito/ (repo `monte97/devromagna-sito`), con lo stesso codice. Fuori da `devromagna.org` ogni pagina ha `noindex`, così i motori di ricerca vedono solo il sito vero.
+
 ## Tornare al sito precedente
 
 Il sito in uso fino al 22/12/2026 è intatto nel branch `master` (tag `sito-precedente-2026-12-22`): non cancellarlo e non farci il merge di `main`. Per rimetterlo online, da admin:

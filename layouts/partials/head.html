@@ -1,3 +1,5 @@
+{{- /* Fuori da devromagna.org (staging, locale) le pagine non vanno indicizzate */ -}}
+{{ if not (in site.BaseURL "//devromagna.org/") }}<meta name="robots" content="noindex">{{ end }}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{{ site.Params.description }}">
